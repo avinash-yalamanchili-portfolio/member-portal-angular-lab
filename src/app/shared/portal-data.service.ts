@@ -8,10 +8,12 @@ import {
   DashboardSummary,
   MemberActivity,
   MemberProfile,
+  MemberDocument,
   Medication,
   MessageCategory,
   PriorAuthorization,
-  SecureMessage
+  SecureMessage,
+  SupportCase
 } from './portal.models';
 
 @Injectable({ providedIn: 'root' })
@@ -384,6 +386,55 @@ export class PortalDataService {
     }
   ];
 
+  private readonly supportCases: SupportCase[] = [
+    {
+      id: 'DEMO-CASE-001', type: 'Claim appeal', status: 'Under review', memberName: 'Demo Member',
+      subject: 'Urgent care claim review', relatedReference: 'DEMO-CLM-004', submittedDate: 'Nov 8, 2026',
+      lastUpdatedDate: 'Nov 15, 2026', targetResolutionDate: 'Dec 8, 2026',
+      summary: 'Request to review the processing decision for an urgent care visit.',
+      nextStep: 'No action is needed while the appeal specialist reviews the submitted information.',
+      timeline: [
+        { label: 'Appeal submitted', date: 'Nov 8, 2026', description: 'The appeal and supporting statement were received.', complete: true },
+        { label: 'Acknowledgment sent', date: 'Nov 10, 2026', description: 'A written acknowledgment was added to the document center.', complete: true },
+        { label: 'Clinical review', date: 'In progress', description: 'The appeal is being evaluated against the plan terms.', complete: false },
+        { label: 'Resolution', date: 'Pending', description: 'A written decision will be provided when review is complete.', complete: false }
+      ]
+    },
+    {
+      id: 'DEMO-CASE-002', type: 'Authorization appeal', status: 'Information needed', memberName: 'Demo Member',
+      subject: 'Sleep study authorization', relatedReference: 'DEMO-AUTH-004', submittedDate: 'Nov 3, 2026',
+      lastUpdatedDate: 'Nov 17, 2026', targetResolutionDate: 'Dec 3, 2026',
+      summary: 'Appeal of the coverage decision for a requested diagnostic sleep study.',
+      nextStep: 'Upload or mail the additional clinical note requested in the latest notice.',
+      timeline: [
+        { label: 'Appeal submitted', date: 'Nov 3, 2026', description: 'The authorization appeal was received.', complete: true },
+        { label: 'Information requested', date: 'Nov 17, 2026', description: 'An additional clinical note is needed to continue review.', complete: true },
+        { label: 'Review resumes', date: 'Pending', description: 'Review resumes after the requested information is received.', complete: false }
+      ]
+    },
+    {
+      id: 'DEMO-CASE-003', type: 'Grievance', status: 'Resolved', memberName: 'Demo Dependent',
+      subject: 'Provider directory information', relatedReference: 'DEMO-PROVIDER-002', submittedDate: 'Oct 5, 2026',
+      lastUpdatedDate: 'Oct 14, 2026', targetResolutionDate: 'Oct 20, 2026',
+      summary: 'Report that office availability did not match the directory listing.',
+      nextStep: 'The directory record was reviewed. No additional action is required.',
+      timeline: [
+        { label: 'Grievance submitted', date: 'Oct 5, 2026', description: 'The concern was received.', complete: true },
+        { label: 'Provider outreach', date: 'Oct 9, 2026', description: 'The office information was verified.', complete: true },
+        { label: 'Resolved', date: 'Oct 14, 2026', description: 'A resolution notice was added to the document center.', complete: true }
+      ]
+    }
+  ];
+
+  private readonly documents: MemberDocument[] = [
+    { id: 'DEMO-DOC-001', title: 'Explanation of benefits — Office visit', description: 'Cost and payment summary for a processed claim.', category: 'Claims', memberName: 'Demo Member', documentDate: 'Oct 27, 2026', fileType: 'PDF', fileSize: '184 KB', relatedReference: 'DEMO-CLM-001', isNew: true },
+    { id: 'DEMO-DOC-002', title: 'Appeal acknowledgment', description: 'Confirmation that a claim appeal was received.', category: 'Claims', memberName: 'Demo Member', documentDate: 'Nov 10, 2026', fileType: 'PDF', fileSize: '126 KB', relatedReference: 'DEMO-CASE-001', isNew: true },
+    { id: 'DEMO-DOC-003', title: 'Additional information request', description: 'Information required to continue an authorization appeal.', category: 'Authorizations', memberName: 'Demo Member', documentDate: 'Nov 17, 2026', fileType: 'PDF', fileSize: '142 KB', relatedReference: 'DEMO-CASE-002', isNew: true },
+    { id: 'DEMO-DOC-004', title: 'Annual plan summary', description: 'Summary of benefits and member cost sharing.', category: 'Coverage', memberName: 'All household members', documentDate: 'Jan 1, 2026', fileType: 'PDF', fileSize: '1.2 MB', isNew: false },
+    { id: 'DEMO-DOC-005', title: 'Coverage verification letter', description: 'Verification of active plan enrollment.', category: 'Coverage', memberName: 'Demo Dependent', documentDate: 'Sep 12, 2026', fileType: 'PDF', fileSize: '98 KB', isNew: false },
+    { id: 'DEMO-DOC-006', title: 'Form 1095-B', description: 'Health coverage information for the tax year.', category: 'Tax', memberName: 'Demo Member', documentDate: 'Jan 31, 2026', fileType: 'PDF', fileSize: '112 KB', isNew: false }
+  ];
+
   getMember(): MemberProfile {
     return { ...this.member };
   }
@@ -463,6 +514,19 @@ export class PortalDataService {
     return medication ? { ...medication, warnings: [...medication.warnings] } : undefined;
   }
 
+  getSupportCases(): SupportCase[] {
+    return this.supportCases.map((item) => ({ ...item, timeline: item.timeline.map((event) => ({ ...event })) }));
+  }
+
+  getSupportCaseById(id: string): SupportCase | undefined {
+    const item = this.supportCases.find((supportCase) => supportCase.id === id);
+    return item ? { ...item, timeline: item.timeline.map((event) => ({ ...event })) } : undefined;
+  }
+
+  getDocuments(): MemberDocument[] {
+    return this.documents.map((item) => ({ ...item }));
+  }
+
   getMessageById(id: string): SecureMessage | undefined {
     const message = this.messages.find((item) => item.id === id);
     return message ? { ...message } : undefined;
@@ -511,6 +575,8 @@ export class PortalDataService {
       { label: 'Find care', value: String(this.providers.filter((provider) => provider.networkStatus === 'In network').length), description: 'In-network options', route: '/find-care' },
       { label: 'Appointments', value: String(this.appointments.filter((appointment) => appointment.status === 'Upcoming').length), description: 'Upcoming visits', route: '/appointments' },
       { label: 'Medications', value: String(this.medications.filter((medication) => medication.status !== 'Inactive').length), description: 'Active prescriptions', route: '/medications' },
+      { label: 'Support cases', value: String(this.supportCases.filter((item) => item.status !== 'Resolved').length), description: 'Open appeals and concerns', route: '/support-cases' },
+      { label: 'Documents', value: String(this.documents.filter((item) => item.isNew).length), description: 'New plan documents', route: '/documents' },
       { label: 'Messages', value: String(this.getUnreadMessageCount()), description: 'Unread messages', route: '/messages' },
       { label: 'Benefits', value: String(this.benefits.length), description: 'Coverage categories', route: '/benefits' }
     ];

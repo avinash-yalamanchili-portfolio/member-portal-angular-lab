@@ -23,6 +23,11 @@ information.
 - support for office, video, and lab visit experiences
 - medication workspace with household, status, and keyword filters
 - refill timing, renewal warnings, browser-persisted reminders, and refill requests
+- appeals and grievances workspace with search, status filters, and attention states
+- support-case detail timelines, resolution targets, and related-document navigation
+- validated three-step case submission with autosaved browser drafts and confirmation receipts
+- document center with category, household, unread, saved, and keyword filters
+- locally persisted document read and saved states
 - claims, messages, and benefits overview
 - claims workspace with status filters and financial summaries
 - claim search and individual claim cost details
@@ -40,8 +45,9 @@ information.
 - Angular 20 with TypeScript
 - traditional `NgModule` application structure
 - SCSS component styling
-- Angular Router with dashboard, coverage, claims, authorizations, provider directory, appointments, medications, benefits, and secure-message routes
-- feature modules for prior authorizations, provider directory, appointments, and medications
+- Angular Router with dashboard, coverage, claims, authorizations, provider directory, appointments, medications, support cases, documents, benefits, and secure-message routes
+- feature modules for prior authorizations, provider directory, appointments, medications, appeals and grievances, and documents
+- route-level lazy loading for support cases and document-center workflows
 - reusable status badges with semantic visual states
 - centralized typed feature models and data access service
 - Jasmine and Karma component tests

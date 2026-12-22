@@ -1,0 +1,11 @@
+<main class="cases-page">
+  <header class="page-heading"><div><p class="eyebrow">Member support</p><h1>Appeals and grievances</h1><p>Submit concerns, track reviews, and respond when information is needed.</p></div><a class="primary-button" routerLink="/support-cases/new">Start a new case</a></header>
+  <section class="summary-grid" aria-label="Case summary"><article><span>Total cases</span><strong>{{ cases.length }}</strong></article><article><span>Open reviews</span><strong>{{ cases.length - 1 }}</strong></article><article [class.attention]="attentionCount"><span>Needs attention</span><strong>{{ attentionCount }}</strong></article></section>
+  <section class="case-panel">
+    <div class="toolbar"><label>Search cases<input type="search" [(ngModel)]="searchTerm" placeholder="Case, subject, or reference" /></label><div class="filters" role="group" aria-label="Filter cases by status"><button *ngFor="let status of statuses" type="button" [class.active]="selectedStatus === status" (click)="selectedStatus = status">{{ status }}</button></div></div>
+    <div class="case-list">
+      <a *ngFor="let item of filteredCases" class="case-card" [routerLink]="['/support-cases', item.id]"><div><span class="case-type">{{ item.type }}</span><h2>{{ item.subject }}</h2><p>{{ item.id }} · Related to {{ item.relatedReference }}</p></div><dl><div><dt>Member</dt><dd>{{ item.memberName }}</dd></div><div><dt>Last updated</dt><dd>{{ item.lastUpdatedDate }}</dd></div><div><dt>Target date</dt><dd>{{ item.targetResolutionDate }}</dd></div></dl><app-status-badge [label]="item.status" [tone]="tone(item.status)"></app-status-badge></a>
+      <div *ngIf="!filteredCases.length" class="empty-state"><h2>No matching cases</h2><p>Try a different status or search term.</p></div>
+    </div>
+  </section>
+</main>

@@ -180,3 +180,43 @@ export interface Medication {
   supplyDays: number;
   warnings: string[];
 }
+
+export type SupportCaseType = 'Claim appeal' | 'Authorization appeal' | 'Grievance';
+export type SupportCaseStatus = 'Draft' | 'Submitted' | 'Under review' | 'Information needed' | 'Resolved';
+
+export interface SupportCaseTimelineEvent {
+  label: string;
+  date: string;
+  description: string;
+  complete: boolean;
+}
+
+export interface SupportCase {
+  id: string;
+  type: SupportCaseType;
+  status: SupportCaseStatus;
+  memberName: string;
+  subject: string;
+  relatedReference: string;
+  submittedDate: string;
+  lastUpdatedDate: string;
+  targetResolutionDate: string;
+  summary: string;
+  nextStep: string;
+  timeline: SupportCaseTimelineEvent[];
+}
+
+export type DocumentCategory = 'Claims' | 'Authorizations' | 'Coverage' | 'Tax';
+
+export interface MemberDocument {
+  id: string;
+  title: string;
+  description: string;
+  category: DocumentCategory;
+  memberName: string;
+  documentDate: string;
+  fileType: 'PDF';
+  fileSize: string;
+  relatedReference?: string;
+  isNew: boolean;
+}

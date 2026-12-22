@@ -30,6 +30,8 @@ const routes: Routes = [
   { path: 'appointments/:id', component: AppointmentDetailComponent, title: 'Appointment Details | Member Portal' },
   { path: 'medications', component: MedicationsComponent, title: 'Medications | Member Portal' },
   { path: 'medications/:id', component: MedicationDetailComponent, title: 'Medication Details | Member Portal' },
+  { path: 'support-cases', loadChildren: () => import('./support-cases/support-cases.module').then((module) => module.SupportCasesModule) },
+  { path: 'documents', loadChildren: () => import('./documents/documents.module').then((module) => module.DocumentsModule) },
   { path: 'messages', component: MessagesComponent, title: 'Messages | Member Portal' },
   { path: 'messages/:id', component: MessageDetailComponent, title: 'Message Details | Member Portal' },
   { path: '', pathMatch: 'full', redirectTo: 'overview' },
